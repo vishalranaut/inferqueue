@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inferqueue"
+version = "0.1.0"
+description = "Dynamic micro-batching and fair-share inference scheduler with token-budget admission control."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+inferqueue = "inferqueue.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
