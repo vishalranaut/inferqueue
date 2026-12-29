@@ -103,7 +103,11 @@ class InferenceScheduler:
     ) -> Any:
         if self._total_queued >= self.max_queue_depth:
             raise AdmissionRejectedError(f"Queue depth limit {self.max_queue_depth} reached")
+        if any(not isinstance(n, int) or n < 0 for n in (prompt_tokens, max_new_tokens)):
+            raise AdmissionRejectedError("Token counts must be nonnegative integers")
         total_tok = prompt_tokens + max_new_tokens
+        if total_tok > self.max_batch_tokens:
+            raise AdmissionRejectedError("Request exceeds the batch token limit")
         if not self.kv_cache.can_allocate(total_tok):
             raise AdmissionRejectedError("Insufficient KV-cache blocks for admission")
 
